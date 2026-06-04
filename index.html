@@ -1,0 +1,976 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ESE AIR-30 Tracker</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family:'Poppins',sans-serif;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        135deg,
+        #0f172a,
+        #1e293b,
+        #334155
+    );
+
+    padding:40px 20px;
+}
+
+.container{
+
+    max-width:1100px;
+    margin:auto;
+}
+
+/* HEADER */
+
+.header{
+
+    background:rgba(255,255,255,0.08);
+
+    backdrop-filter:blur(15px);
+
+    border:1px solid rgba(255,255,255,0.08);
+
+    border-radius:24px;
+
+    padding:35px;
+
+    margin-bottom:30px;
+
+    color:white;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.25);
+}
+
+.header h1{
+
+    font-size:40px;
+    font-weight:700;
+
+    margin-bottom:10px;
+}
+
+.header p{
+
+    opacity:.8;
+    font-size:15px;
+}
+
+/* STATS */
+
+.stats{
+
+    margin-top:25px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:15px;
+}
+
+.stat{
+
+    background:
+    rgba(255,255,255,.08);
+
+    padding:18px;
+
+    border-radius:15px;
+}
+
+.stat-title{
+
+    font-size:13px;
+
+    opacity:.8;
+}
+
+.stat-value{
+
+    margin-top:5px;
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+/* SECTIONS */
+
+.section{
+
+    margin-bottom:35px;
+}
+
+.section-title{
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:600;
+
+    margin-bottom:15px;
+}
+
+.grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(auto-fit,minmax(260px,1fr));
+
+    gap:18px;
+}
+
+/* CARDS */
+
+.card{
+
+    background:white;
+
+    border-radius:18px;
+
+    padding:22px;
+
+    text-decoration:none;
+
+    color:#111827;
+
+    transition:.25s;
+
+    box-shadow:
+    0 10px 25px rgba(0,0,0,.15);
+}
+
+.card:hover{
+
+    transform:translateY(-6px);
+
+    box-shadow:
+    0 20px 35px rgba(0,0,0,.25);
+}
+
+.card-icon{
+
+    font-size:32px;
+
+    margin-bottom:12px;
+}
+
+.card-title{
+
+    font-size:18px;
+
+    font-weight:600;
+
+    margin-bottom:8px;
+}
+
+.card-desc{
+
+    font-size:14px;
+
+    color:#6b7280;
+
+    line-height:1.5;
+}
+
+/* GALLERY BUTTON */
+
+.gallery-btn{
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    padding:14px 28px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.3s;
+}
+
+.gallery-btn:hover{
+
+    background:#1d4ed8;
+
+    transform:translateY(-2px);
+}
+
+/* GALLERY */
+
+#gallerySection{
+
+    margin-top:25px;
+}
+
+#galleryCarousel{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:20px;
+}
+
+#mainImage{
+
+    width:100%;
+
+    max-width:900px;
+
+    max-height:650px;
+
+    object-fit:contain;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 15px 40px rgba(0,0,0,.35);
+}
+
+#prevBtn,
+#nextBtn{
+
+    width:55px;
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    font-size:24px;
+
+    background:white;
+
+    transition:.3s;
+}
+
+#prevBtn:hover,
+#nextBtn:hover{
+
+    transform:scale(1.1);
+}
+
+#imageCounter{
+
+    text-align:center;
+
+    color:white;
+
+    margin-top:15px;
+}
+
+/* MODAL */
+
+#imageModal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:rgba(0,0,0,.95);
+
+    z-index:9999;
+
+    justify-content:center;
+
+    align-items:center;
+}
+
+#modalImage{
+
+    max-width:95%;
+
+    max-height:95%;
+}
+
+#closeModal{
+
+    position:absolute;
+
+    top:20px;
+    right:30px;
+
+    color:white;
+
+    font-size:50px;
+
+    cursor:pointer;
+}
+
+/* FOOTER */
+
+.footer{
+
+    text-align:center;
+
+    color:white;
+
+    opacity:.7;
+
+    margin-top:40px;
+
+    font-size:13px;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .header h1{
+
+        font-size:30px;
+    }
+
+    .stats{
+
+        grid-template-columns:1fr;
+    }
+
+    #galleryCarousel{
+
+        flex-direction:column;
+    }
+
+    #prevBtn,
+    #nextBtn{
+
+        width:45px;
+        height:45px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>🎯 ESE AIR-30 Tracker</h1>
+
+        <p>
+            Civil Engineering Preparation Management System
+        </p>
+
+        <div class="stats">
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Target
+                </div>
+
+                <div class="stat-value">
+                    AIR 30
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Exam
+                </div>
+
+                <div class="stat-value">
+                    ESE + GATE
+                </div>
+
+            </div>
+
+            <div class="stat">
+
+                <div class="stat-title">
+                    Status
+                </div>
+
+                <div class="stat-value">
+                    Active
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- DATA MANAGEMENT -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            📂 Data Management
+        </h2>
+
+        <div class="grid">
+
+            <a href="master-data.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    📘
+                </div>
+
+                <div class="card-title">
+                    Master Data
+                </div>
+
+                <div class="card-desc">
+                    Subjects, topics, syllabus and weightage management.
+                </div>
+
+            </a>
+
+            <a href="daily-entry.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    📝
+                </div>
+
+                <div class="card-title">
+                    Daily Entry
+                </div>
+
+                <div class="card-desc">
+                    Log lectures, study hours and daily activities.
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- REVISION SYSTEM -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            🔄 Revision System
+        </h2>
+
+        <div class="grid">
+
+            <a href="revision-tracker.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    📚
+                </div>
+
+                <div class="card-title">
+                    Revision Tracker
+                </div>
+
+                <div class="card-desc">
+                    Track completed revisions, retention cycles and pending topics.
+                </div>
+
+            </a>
+
+            <a href="revision-targets.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    🎯
+                </div>
+
+                <div class="card-title">
+                    Revision Targets
+                </div>
+
+                <div class="card-desc">
+                    Plan upcoming revision schedules and weekly targets.
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- PRACTICE SYSTEM -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            ⚡ Practice System
+        </h2>
+
+        <div class="grid">
+
+            <a href="question-practice.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    ✏️
+                </div>
+
+                <div class="card-title">
+                    Question Practice
+                </div>
+
+                <div class="card-desc">
+                    Monitor question solving, accuracy and weak areas.
+                </div>
+
+            </a>
+
+            <a href="pyq-tracker.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    🏆
+                </div>
+
+                <div class="card-title">
+                    PYQ Tracker
+                </div>
+
+                <div class="card-desc">
+                    Track Previous Year Questions coverage subject-wise.
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- ANALYTICS -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            📊 Analytics
+        </h2>
+
+        <div class="grid">
+
+            <a href="topic-analytics.html"
+               target="_blank"
+               class="card">
+
+                <div class="card-icon">
+                    📈
+                </div>
+
+                <div class="card-title">
+                    Topic Analytics
+                </div>
+
+                <div class="card-desc">
+                    Analyze strengths, weaknesses, readiness and progress trends.
+                </div>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- KNOWLEDGE VAULT -->
+
+    <div class="section">
+
+        <h2 class="section-title">
+            📚 Knowledge Vault
+        </h2>
+
+        <div style="text-align:center;">
+
+            <button
+                id="toggleGalleryBtn"
+                class="gallery-btn"
+            >
+                Open Knowledge Vault
+            </button>
+
+        </div>
+
+        <div
+            id="gallerySection"
+            style="
+                display:none;
+            "
+        >
+
+            <div id="galleryCarousel">
+
+                <button id="prevBtn">
+                    ❮
+                </button>
+
+                <img
+                    id="mainImage"
+                    src=""
+                    alt="Knowledge Vault Image"
+                >
+
+                <button id="nextBtn">
+                    ❯
+                </button>
+
+            </div>
+
+            <div id="imageCounter">
+                Loading...
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+
+    <div class="footer">
+
+        ESE AIR-30 Tracker • Version 1.0
+
+    </div>
+
+</div>
+
+<!-- IMAGE MODAL -->
+
+<div id="imageModal">
+
+    <span id="closeModal">
+
+        &times;
+
+    </span>
+
+    <img
+        id="modalImage"
+        src=""
+        alt="Full Size Image"
+    >
+
+</div>
+<script>
+
+/* ===========================
+   KNOWLEDGE VAULT
+=========================== */
+
+let images = [];
+
+let currentIndex = 0;
+
+let imagesLoaded = false;
+
+let slideInterval = null;
+
+const galleryBtn =
+    document.getElementById("toggleGalleryBtn");
+
+const gallerySection =
+    document.getElementById("gallerySection");
+
+const mainImage =
+    document.getElementById("mainImage");
+
+const counter =
+    document.getElementById("imageCounter");
+
+const prevBtn =
+    document.getElementById("prevBtn");
+
+const nextBtn =
+    document.getElementById("nextBtn");
+
+/* ===========================
+   OPEN / CLOSE GALLERY
+=========================== */
+
+galleryBtn.addEventListener(
+    "click",
+    loadGallery
+);
+
+async function loadGallery(){
+
+    if(
+        gallerySection.style.display === "none"
+    ){
+
+        gallerySection.style.display =
+            "block";
+
+        galleryBtn.innerHTML =
+            "Hide Knowledge Vault";
+
+    }else{
+
+        gallerySection.style.display =
+            "none";
+
+        galleryBtn.innerHTML =
+            "Open Knowledge Vault";
+
+        return;
+    }
+
+    if(imagesLoaded) return;
+
+    try{
+
+        const response =
+            await fetch(
+                "data/images.json"
+            );
+
+        images =
+            await response.json();
+
+        if(images.length === 0){
+
+            counter.innerHTML =
+                "No Images Found";
+
+            return;
+        }
+
+        updateImage();
+
+        prevBtn.addEventListener(
+            "click",
+            prevImage
+        );
+
+        nextBtn.addEventListener(
+            "click",
+            nextImage
+        );
+
+        startAutoSlide();
+
+        imagesLoaded = true;
+
+    }catch(error){
+
+        console.error(error);
+
+        counter.innerHTML =
+            "Unable to load images";
+    }
+}
+
+/* ===========================
+   IMAGE FUNCTIONS
+=========================== */
+
+function updateImage(){
+
+    mainImage.src =
+        "images/" +
+        images[currentIndex];
+
+    counter.innerHTML =
+        (currentIndex + 1)
+        + " / "
+        + images.length;
+}
+
+function nextImage(){
+
+    currentIndex =
+        (currentIndex + 1)
+        % images.length;
+
+    updateImage();
+}
+
+function prevImage(){
+
+    currentIndex =
+        (currentIndex - 1 + images.length)
+        % images.length;
+
+    updateImage();
+}
+
+/* ===========================
+   AUTO SLIDE
+=========================== */
+
+function startAutoSlide(){
+
+    slideInterval =
+        setInterval(
+            nextImage,
+            30000
+        );
+}
+
+/* ===========================
+   FULLSCREEN MODAL
+=========================== */
+
+const modal =
+    document.getElementById("imageModal");
+
+const modalImage =
+    document.getElementById("modalImage");
+
+const closeModal =
+    document.getElementById("closeModal");
+
+mainImage.addEventListener(
+    "click",
+    function(){
+
+        modal.style.display =
+            "flex";
+
+        modalImage.src =
+            mainImage.src;
+    }
+);
+
+closeModal.addEventListener(
+    "click",
+    function(){
+
+        modal.style.display =
+            "none";
+    }
+);
+
+/* ===========================
+   CLOSE WHEN CLICK OUTSIDE
+=========================== */
+
+modal.addEventListener(
+    "click",
+    function(e){
+
+        if(e.target === modal){
+
+            modal.style.display =
+                "none";
+        }
+    }
+);
+
+/* ===========================
+   ESC KEY CLOSE
+=========================== */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(e.key === "Escape"){
+
+            modal.style.display =
+                "none";
+        }
+    }
+);
+
+/* ===========================
+   KEYBOARD NAVIGATION
+=========================== */
+
+document.addEventListener(
+    "keydown",
+    function(e){
+
+        if(!imagesLoaded) return;
+
+        if(e.key === "ArrowRight"){
+
+            nextImage();
+        }
+
+        if(e.key === "ArrowLeft"){
+
+            prevImage();
+        }
+    }
+);
+
+/* ===========================
+   PAUSE AUTO SLIDE
+=========================== */
+
+mainImage.addEventListener(
+    "mouseenter",
+    function(){
+
+        clearInterval(
+            slideInterval
+        );
+    }
+);
+
+mainImage.addEventListener(
+    "mouseleave",
+    function(){
+
+        startAutoSlide();
+    }
+);
+
+</script>
+
+</body>
+
+</html>

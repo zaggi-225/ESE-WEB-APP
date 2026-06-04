@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Topic Analytics - ESE AIR 30 Tracker
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="topic-analytics.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="top-bar">
+
+        <h1>
+            Topic Analytics
+        </h1>
+
+        <button id="themeToggle">
+            🌙
+        </button>
+
+    </header>
+
+    <div class="container">
+
+        <!-- SUBJECT FILTER -->
+
+        <section class="card">
+
+            <div class="filter-row">
+
+                <label>
+                    Subject
+                </label>
+
+                <select id="subjectFilter">
+
+                    <option value="">
+                        All Subjects
+                    </option>
+
+                </select>
+
+                <button id="refreshBtn">
+                    Refresh Analytics
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- SUMMARY CARDS -->
+
+        <section class="summary-grid">
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Total Topics
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="totalTopics">
+                    0
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Critical Topics
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="criticalTopics">
+                    0
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Avg Exposure
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="avgExposure">
+                    0%
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Avg Accuracy
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="avgAccuracy">
+                    0%
+                </div>
+
+            </div>
+
+            <div class="summary-card">
+
+                <div class="summary-title">
+                    Study Hours
+                </div>
+
+                <div
+                    class="summary-value"
+                    id="studyHours">
+                    0
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ANALYTICS TABLE -->
+
+        <section class="card">
+
+            <h2>
+                Topic Analysis
+            </h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Topic
+                            </th>
+
+                            <th>
+                                Weightage
+                            </th>
+
+                            <th>
+                                Depth
+                            </th>
+
+                            <th>
+                                Target Q
+                            </th>
+
+                            <th>
+                                Solved Q
+                            </th>
+
+                            <th>
+                                Exposure %
+                            </th>
+
+                            <th>
+                                Accuracy %
+                            </th>
+
+                            <th>
+                                Hours
+                            </th>
+
+                            <th>
+                                Understanding
+                            </th>
+
+                            <th>
+                                Priority
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody
+                        id="analyticsBody">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- TOPIC DETAILS -->
+
+        <section class="card">
+
+            <h2>
+                Topic Details
+            </h2>
+
+            <div
+                id="topicDetails">
+
+                Select a topic
+                from the table
+
+            </div>
+
+        </section>
+
+        <!-- RECOMMENDATIONS -->
+
+        <section class="card">
+
+            <h2>
+                Study Recommendations
+            </h2>
+
+            <div
+                id="recommendations">
+
+                No recommendations
+                available
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- TOAST -->
+
+    <div id="toast"></div>
+
+    <script src="topic-analytics.js"></script>
+
+</body>
+
+</html>

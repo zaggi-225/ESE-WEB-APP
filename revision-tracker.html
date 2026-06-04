@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+<title>
+    Revision Command Center
+</title>
+
+<link
+    rel="stylesheet"
+    href="revision-tracker.css">
+
+<script
+    src="https://cdn.jsdelivr.net/npm/chart.js">
+</script>
+
+
+</head>
+
+<body>
+
+<!-- ==========================================
+HEADER
+========================================== -->
+
+<header class="dashboard-header">
+
+
+<div class="header-left">
+
+    <h1>
+
+        Revision Command Center
+
+    </h1>
+
+    <div
+        id="lastSync"
+        class="last-sync">
+
+        Last Sync: --
+
+    </div>
+
+</div>
+
+<div class="header-actions">
+
+    <button
+        id="refreshBtn">
+
+        Refresh
+
+    </button>
+
+    <button
+        id="openRevisionModal"
+        class="success-btn">
+
+        + Log Revision
+
+    </button>
+
+    <button
+        id="themeToggle">
+
+        🌙
+
+    </button>
+
+</div>
+
+
+</header>
+
+<!-- ==========================================
+CONTAINER
+========================================== -->
+
+<div class="container">
+
+<!-- ==========================================
+TODAY'S MISSION
+========================================== -->
+
+<section
+    class="mission-section">
+
+
+<div
+    class="mission-card">
+
+    <div
+        class="mission-header">
+
+        <h2>
+
+            Today's Mission
+
+        </h2>
+
+        <div
+            id="dailyMessage"
+            class="daily-message">
+
+            Consistency compounds.
+
+        </div>
+
+    </div>
+
+    <div
+        class="mission-grid">
+
+        <div
+            class="mission-stat">
+
+            <span>
+
+                Topics Due
+
+            </span>
+
+            <strong
+                id="missionTopicsDue">
+
+                0
+
+            </strong>
+
+        </div>
+
+        <div
+            class="mission-stat">
+
+            <span>
+
+                Subjects Due
+
+            </span>
+
+            <strong
+                id="missionSubjectsDue">
+
+                0
+
+            </strong>
+
+        </div>
+
+        <div
+            class="mission-stat">
+
+            <span>
+
+                Estimated Hours
+
+            </span>
+
+            <strong
+                id="missionHours">
+
+                0
+
+            </strong>
+
+        </div>
+
+        <div
+            class="mission-stat">
+
+            <span>
+
+                Forgotten Topics
+
+            </span>
+
+            <strong
+                id="missionForgotten">
+
+                0
+
+            </strong>
+
+        </div>
+
+    </div>
+
+    <div
+        class="mission-footer">
+
+        <div
+            class="streak-box">
+
+            🔥 Current Streak
+
+            <span
+                id="currentStreak">
+
+                0 Days
+
+            </span>
+
+        </div>
+
+        <div
+            class="streak-box">
+
+            🏆 Best Streak
+
+            <span
+                id="bestStreak">
+
+                0 Days
+
+            </span>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+KPI CARDS
+========================================== -->
+
+<section
+    class="kpi-grid">
+
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Topics Due
+
+    </div>
+
+    <div
+        id="topicsDue"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Subjects Due
+
+    </div>
+
+    <div
+        id="subjectsDue"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Critical Topics
+
+    </div>
+
+    <div
+        id="criticalTopics"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Forgotten Topics
+
+    </div>
+
+    <div
+        id="forgottenTopics"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Completion %
+
+    </div>
+
+    <div
+        id="completionPercent"
+        class="kpi-value">
+
+        0%
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Revision Hours
+
+    </div>
+
+    <div
+        id="revisionHours"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Completed Subjects
+
+    </div>
+
+    <div
+        id="completedSubjects"
+        class="kpi-value">
+
+        0
+
+    </div>
+
+</div>
+
+<div
+    class="kpi-card">
+
+    <div
+        class="kpi-label">
+
+        Today's Progress
+
+    </div>
+
+    <div
+        id="todayProgress"
+        class="kpi-value">
+
+        0/0
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+HEALTH SECTION
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Revision Health
+
+    </h2>
+
+</div>
+
+<div
+    class="health-layout">
+
+    <div
+        class="health-chart-card">
+
+        <canvas
+            id="healthChart">
+
+        </canvas>
+
+    </div>
+
+    <div
+        class="health-table-card">
+
+        <table>
+
+            <thead>
+
+            <tr>
+
+                <th>Status</th>
+
+                <th>Count</th>
+
+            </tr>
+
+            </thead>
+
+            <tbody
+                id="healthSummaryBody">
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+REVISION QUEUE
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Today's Revision Queue
+
+    </h2>
+
+</div>
+
+<div
+    class="queue-filters">
+
+    <select
+        id="subjectFilter">
+
+        <option value="">
+
+            All Subjects
+
+        </option>
+
+    </select>
+
+    <select
+        id="priorityFilter">
+
+        <option value="">
+
+            All Priorities
+
+        </option>
+
+        <option value="HIGH">
+            HIGH
+        </option>
+
+        <option value="MEDIUM">
+            MEDIUM
+        </option>
+
+        <option value="LOW">
+            LOW
+        </option>
+
+    </select>
+
+</div>
+
+<div
+    class="table-wrapper">
+
+    <table
+        id="queueTable">
+
+        <thead>
+
+        <tr>
+
+            <th>
+                Priority
+            </th>
+
+            <th>
+                Topic
+            </th>
+
+            <th>
+                Subject
+            </th>
+
+            <th>
+                Reason
+            </th>
+
+            <th>
+                Days
+            </th>
+
+            <th>
+                Action
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody
+            id="queueBody">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+
+</section>
+<!-- ==========================================
+SUBJECT REVISIONS
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Completed Subject Revisions
+
+    </h2>
+
+</div>
+
+<div
+    id="subjectRevisionCards"
+    class="subject-grid">
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+SMART RECOMMENDATIONS
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Smart Recommendations
+
+    </h2>
+
+</div>
+
+<div
+    id="recommendations"
+    class="recommendation-grid">
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+RECENT ACTIVITY
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Recent Revision Activity
+
+    </h2>
+
+</div>
+
+<div
+    id="recentActivity"
+    class="activity-grid">
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+BACKLOG EXPLORER
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Backlog Explorer
+
+    </h2>
+
+    <button
+        id="toggleBacklogs"
+        class="secondary-btn">
+    
+        Show Backlogs
+
+    </button>
+
+</div>
+
+<div
+    id="backlogSection"
+    style="display:none;">
+
+    <div
+        id="backlogContent"
+        class="backlog-grid">
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+TOPIC DETAILS
+========================================== -->
+
+<section
+    class="dashboard-section">
+
+
+<div
+    class="section-header">
+
+    <h2>
+
+        Topic Details
+
+    </h2>
+
+</div>
+
+<div
+    id="topicDetails"
+    class="topic-details-card">
+
+    <div
+        class="empty-state">
+
+        Select a topic from the queue.
+
+    </div>
+
+</div>
+
+
+</section>
+
+<!-- ==========================================
+REVISION MODAL
+========================================== -->
+
+<div
+    id="revisionModal"
+    class="modal">
+
+
+<div
+    class="modal-content">
+
+    <div
+        class="modal-header">
+
+        <h2>
+
+            Log Revision
+
+        </h2>
+
+        <button
+            id="closeRevisionModal"
+            class="modal-close">
+
+            ×
+
+        </button>
+
+    </div>
+
+    <div
+        class="modal-grid">
+
+        <div>
+
+            <label>
+
+                Date
+
+            </label>
+
+            <input
+                type="date"
+                id="revisionDate">
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Subject
+
+            </label>
+
+            <select
+                id="revisionSubject">
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Topic
+
+            </label>
+
+            <select
+                id="revisionTopic">
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Revision Category
+
+            </label>
+
+            <select
+                id="revisionCategory">
+
+                <option>
+                    Topic
+                </option>
+
+                <option>
+                    Subject
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Revision Type
+
+            </label>
+
+            <select
+                id="revisionType">
+
+                <option>
+                    Micro Notes
+                </option>
+
+                <option>
+                    Formula Sheet
+                </option>
+
+                <option>
+                    DPP Revision
+                </option>
+
+                <option>
+                    PYQ Revision
+                </option>
+
+                <option>
+                    Lecture Revision
+                </option>
+
+                <option>
+                    Subject Revision
+                </option>
+
+                <option>
+                    Test Analysis
+                </option>
+
+                <option>
+                    Other
+                </option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Time Spent (Min)
+
+            </label>
+
+            <input
+                type="number"
+                id="revisionTime"
+                value="25">
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Recall Score
+
+            </label>
+
+            <select
+                id="revisionRecall">
+
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3" selected>3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+
+            </select>
+
+        </div>
+
+        <div>
+
+            <label>
+
+                Remarks
+
+            </label>
+
+            <input
+                type="text"
+                id="revisionRemarks">
+
+        </div>
+
+    </div>
+
+    <div
+        class="modal-actions">
+
+        <button
+            id="saveRevisionBtn"
+            class="success-btn">
+
+            Save Revision
+
+        </button>
+
+    </div>
+
+</div>
+
+
+</div>
+
+<!-- ==========================================
+TOAST
+========================================== -->
+
+<div
+    id="toast">
+
+</div>
+
+</div>
+
+<script
+    src="revision-tracker.js">
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Entry - ESE AIR 30 Tracker</title>
+    <link rel="stylesheet" href="daily-entry.css">
+</head>
+
+<body>
+
+    <header class="top-bar">
+        <h1>Daily Study Entry</h1>
+        <button id="themeToggle">🌙</button>
+    </header>
+
+    <div class="container">
+
+        <!-- TODAY -->
+
+        <section class="card today-card">
+            <h2>Today</h2>
+            <div id="todayDate"></div>
+            <div id="todayDay"></div>
+        </section>
+
+        <!-- COUNTDOWNS -->
+
+        <section class="card countdown-grid">
+
+            <div class="count-card">
+                <h3>Syllabus Target</h3>
+                <div class="days" id="syllabusDays">0</div>
+                <div class="date">23 Oct 2026</div>
+            </div>
+
+            <div class="count-card">
+                <h3>ESE Prelims</h3>
+                <div class="days" id="esePreDays">0</div>
+                <div class="date">31 Jan 2027</div>
+            </div>
+
+            <div class="count-card">
+                <h3>GATE</h3>
+                <div class="days" id="gateDays">0</div>
+                <div class="date">14 Feb 2027</div>
+            </div>
+
+            <div class="count-card">
+                <h3>ESE Mains</h3>
+                <div class="days" id="eseMainsDays">0</div>
+                <div class="date">18 Jun 2027</div>
+            </div>
+
+        </section>
+
+        <!-- DATE -->
+
+        <section class="card">
+            <label><strong>Entry Date</strong></label>
+            <input type="date" id="entryDate">
+        </section>
+
+        <!-- STUDY ENTRY -->
+
+        <section class="card">
+
+            <h2>Study Entries</h2>
+
+            <div class="entry-header">
+
+                <div>Subject</div>
+                <div>Topic</div>
+                <div>Activity</div>
+                <div>Hours</div>
+                <div>Questions</div>
+                <div>Understanding</div>
+                <div>Remarks</div>
+                <div>Delete</div>
+
+            </div>
+
+            <div id="entryRows"></div>
+
+            <button id="addRowBtn">
+                + Add Study Row
+            </button>
+
+        </section>
+
+        <!-- SAVE -->
+
+        <section class="card">
+            <button id="saveAllBtn">
+                Save All Entries
+            </button>
+        </section>
+
+        <!-- SUMMARY -->
+
+        <section class="card">
+
+            <h2>Today's Summary</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    Hours
+                    <div id="totalHours">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Questions
+                    <div id="totalQuestions">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Topics
+                    <div id="totalTopics">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Subjects
+                    <div id="totalSubjects">0</div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TODAY ENTRIES -->
+
+        <section class="card">
+
+            <h2>Today's Entries</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Activity</th>
+                            <th>Hours</th>
+                            <th>Questions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="todayEntriesBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- LAST 10 -->
+
+        <section class="card">
+
+            <h2>Last 10 Entries</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Activity</th>
+                            <th>Hours</th>
+                            <th>Questions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentEntriesBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="daily-entry.js"></script>
+
+</body>
+
+</html>

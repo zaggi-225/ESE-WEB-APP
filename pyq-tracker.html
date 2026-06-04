@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+    <title>
+
+        PYQ Tracker
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="pyq-tracker.css">
+
+</head>
+
+<body>
+
+    <!-- ==========================================
+    HEADER
+    ========================================== -->
+
+    <header class="top-bar">
+
+        <div>
+
+            <h1>
+
+                PYQ Tracker
+
+            </h1>
+
+            <p class="page-subtitle">
+
+                Topic-wise PYQ Coverage, Revision & Readiness
+
+            </p>
+
+        </div>
+
+        <div class="top-actions">
+
+            <button
+                id="openPyqEntry"
+                class="primary-btn">
+
+                + PYQ Entry
+
+            </button>
+
+            <button
+                id="themeToggle">
+
+                🌙
+
+            </button>
+
+        </div>
+
+    </header>
+
+    <div class="container">
+
+        <!-- ==========================================
+        DASHBOARD OVERVIEW
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    PYQ Dashboard
+
+                </h2>
+
+            </div>
+
+            <div class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Coverage
+
+                    </div>
+
+                    <div
+                        id="coveragePercent"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Accuracy
+
+                    </div>
+
+                    <div
+                        id="averageAccuracy"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Due Today
+
+                    </div>
+
+                    <div
+                        id="dueTodayCount"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Due Tomorrow
+
+                    </div>
+
+                    <div
+                        id="dueTomorrowCount"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Total PYQs
+
+                    </div>
+
+                    <div
+                        id="totalPyqs"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Completed
+
+                    </div>
+
+                    <div
+                        id="completedPyqs"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        DUE TODAY
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Today's PYQ Revisions
+
+                </h2>
+
+                <span
+                    id="todayDueBadge"
+                    class="badge">
+
+                    0 Due
+
+                </span>
+
+            </div>
+
+            <div
+                id="todayDueContainer"
+                class="due-grid">
+
+                <div class="empty-state">
+
+                    No PYQs Due Today
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        DUE TOMORROW
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Tomorrow Preparation
+
+                </h2>
+
+                <span
+                    id="tomorrowDueBadge"
+                    class="badge">
+
+                    0 Due
+
+                </span>
+
+            </div>
+
+            <div
+                id="tomorrowDueContainer"
+                class="due-grid">
+
+                <div class="empty-state">
+
+                    No PYQs Due Tomorrow
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================================
+        TOPIC EXPLORER
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Topic Explorer
+
+                </h2>
+
+            </div>
+
+            <div class="filter-row">
+
+                <div class="filter-group">
+
+                    <label>
+
+                        Subject
+
+                    </label>
+
+                    <select
+                        id="subjectSelect">
+
+                        <option value="">
+
+                            Select Subject
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="filter-group">
+
+                    <label>
+
+                        Topic
+
+                    </label>
+
+                    <select
+                        id="topicSelect">
+
+                        <option value="">
+
+                            Select Topic
+
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        TOPIC SUMMARY
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Topic Summary
+
+                </h2>
+
+            </div>
+
+            <div
+                id="topicSummary"
+                class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Topic
+
+                    </div>
+
+                    <div
+                        id="selectedTopicName"
+                        class="summary-value summary-text">
+
+                        —
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Coverage
+
+                    </div>
+
+                    <div
+                        id="topicCoverage"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Accuracy
+
+                    </div>
+
+                    <div
+                        id="topicAccuracy"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Completed PYQs
+
+                    </div>
+
+                    <div
+                        id="completedTopicPyqs"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Pending PYQs
+
+                    </div>
+
+                    <div
+                        id="pendingTopicPyqs"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Strongest Exam
+
+                    </div>
+
+                    <div
+                        id="strongestExam"
+                        class="summary-value summary-text">
+
+                        —
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Weakest Exam
+
+                    </div>
+
+                    <div
+                        id="weakestExam"
+                        class="summary-value summary-text">
+
+                        —
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        TOPIC READINESS
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Topic Readiness
+
+                </h2>
+
+            </div>
+
+            <div
+                class="readiness-container">
+
+                <div
+                    class="readiness-score-card">
+
+                    <div
+                        class="readiness-label">
+
+                        Readiness Score
+
+                    </div>
+
+                    <div
+                        id="readinessScore"
+                        class="readiness-score">
+
+                        0
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="readiness-metrics">
+
+                    <div
+                        class="metric-card">
+
+                        <div>
+
+                            Coverage
+
+                        </div>
+
+                        <strong
+                            id="readinessCoverage">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                    <div
+                        class="metric-card">
+
+                        <div>
+
+                            Accuracy
+
+                        </div>
+
+                        <strong
+                            id="readinessAccuracy">
+
+                            0%
+
+                        </strong>
+
+                    </div>
+
+                    <div
+                        class="metric-card">
+
+                        <div>
+
+                            Avg Rounds
+
+                        </div>
+
+                        <strong
+                            id="averageRounds">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                    <div
+                        class="metric-card">
+
+                        <div>
+
+                            Result Score
+
+                        </div>
+
+                        <strong
+                            id="resultScore">
+
+                            0
+
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        REVISION TARGETS
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Revision Targets
+
+                </h2>
+
+            </div>
+
+            <div
+                id="revisionTargets"
+                class="target-grid">
+
+                <div class="target-card">
+
+                    <div class="target-title">
+
+                        DPP
+
+                    </div>
+
+                    <div
+                        id="dppTarget"
+                        class="target-progress">
+
+                        0 / 2
+
+                    </div>
+
+                </div>
+
+                <div class="target-card">
+
+                    <div class="target-title">
+
+                        GATE
+
+                    </div>
+
+                    <div
+                        id="gateTarget"
+                        class="target-progress">
+
+                        0 / 4
+
+                    </div>
+
+                </div>
+
+                <div class="target-card">
+
+                    <div class="target-title">
+
+                        ESE PRE
+
+                    </div>
+
+                    <div
+                        id="esePreTarget"
+                        class="target-progress">
+
+                        0 / 4
+
+                    </div>
+
+                </div>
+
+                <div class="target-card">
+
+                    <div class="target-title">
+
+                        ESE MAINS
+
+                    </div>
+
+                    <div
+                        id="eseMainsTarget"
+                        class="target-progress">
+
+                        0 / 4
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+        <!-- ==========================================
+        PYQ REVISION MATRIX
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    PYQ Revision Matrix
+
+                </h2>
+
+                <span
+                    class="matrix-help">
+
+                    O = No Question | ✗ = Pending | ✓ = Revised
+
+                </span>
+
+            </div>
+
+            <div
+                id="pyqMatrix"
+                class="matrix-container">
+
+                <div class="empty-state">
+
+                    Select a Topic
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        ACCURACY TREND
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Accuracy Trend
+
+                </h2>
+
+            </div>
+
+            <div
+                class="chart-wrapper">
+
+                <canvas
+                    id="accuracyChart">
+
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        IMPROVEMENT CURVE
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Improvement Curve
+
+                </h2>
+
+            </div>
+
+            <div
+                class="chart-wrapper">
+
+                <canvas
+                    id="improvementChart">
+
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        SUBJECT SNAPSHOT
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Subject Snapshot
+
+                </h2>
+
+            </div>
+
+            <div
+                id="subjectSnapshot"
+                class="summary-grid">
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Coverage
+
+                    </div>
+
+                    <div
+                        id="subjectCoverage"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Accuracy
+
+                    </div>
+
+                    <div
+                        id="subjectAccuracy"
+                        class="summary-value">
+
+                        0%
+
+                    </div>
+
+                </div>
+
+                <div class="summary-card">
+
+                    <div class="summary-title">
+
+                        Readiness
+
+                    </div>
+
+                    <div
+                        id="subjectReadiness"
+                        class="summary-value">
+
+                        0
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ==========================================
+        EXAM SNAPSHOT
+        ========================================== -->
+
+        <section class="card">
+
+            <div class="section-header">
+
+                <h2>
+
+                    Exam Readiness Snapshot
+
+                </h2>
+
+            </div>
+
+            <div
+                class="exam-grid">
+
+                <div class="exam-card">
+
+                    <h3>
+
+                        GATE
+
+                    </h3>
+
+                    <div
+                        id="gateReadiness"
+                        class="exam-score">
+
+                        0
+
+                    </div>
+
+                    <div
+                        id="gateAccuracy"
+                        class="exam-subtext">
+
+                        Accuracy: 0%
+
+                    </div>
+
+                </div>
+
+                <div class="exam-card">
+
+                    <h3>
+
+                        ESE PRE
+
+                    </h3>
+
+                    <div
+                        id="esePreReadiness"
+                        class="exam-score">
+
+                        0
+
+                    </div>
+
+                    <div
+                        id="esePreAccuracy"
+                        class="exam-subtext">
+
+                        Accuracy: 0%
+
+                    </div>
+
+                </div>
+
+                <div class="exam-card">
+
+                    <h3>
+
+                        ESE MAINS
+
+                    </h3>
+
+                    <div
+                        id="eseMainsReadiness"
+                        class="exam-score">
+
+                        0
+
+                    </div>
+
+                    <div
+                        id="eseMainsAccuracy"
+                        class="exam-subtext">
+
+                        Accuracy: 0%
+
+                    </div>
+
+                </div>
+
+                <div class="exam-card">
+
+                    <h3>
+
+                        IAS
+
+                    </h3>
+
+                    <div
+                        id="iasReadiness"
+                        class="exam-score">
+
+                        0
+
+                    </div>
+
+                    <div
+                        id="iasAccuracy"
+                        class="exam-subtext">
+
+                        Accuracy: 0%
+
+                    </div>
+
+                </div>
+
+                <div class="exam-card">
+
+                    <h3>
+
+                        IFS
+
+                    </h3>
+
+                    <div
+                        id="ifsReadiness"
+                        class="exam-score">
+
+                        0
+
+                    </div>
+
+                    <div
+                        id="ifsAccuracy"
+                        class="exam-subtext">
+
+                        Accuracy: 0%
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <!-- ==========================================
+    TOAST
+    ========================================== -->
+
+    <div
+        id="toast">
+
+    </div>
+
+    <!-- ==========================================
+    CHART JS
+    ========================================== -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    
+    <script src="pyq-tracker.js"></script>
+
+</body>
+
+</html>

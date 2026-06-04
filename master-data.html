@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESE AIR-30 Tracker - Master Data</title>
+
+```
+<link rel="stylesheet" href="master-data.css">
+```
+
+</head>
+
+<body>
+
+```
+<header class="top-bar">
+
+    <h1>ESE AIR-30 Tracker</h1>
+
+    <button id="themeToggle">
+        🌙
+    </button>
+
+</header>
+
+<div class="container">
+
+    <!-- SUBJECT -->
+
+    <section class="card">
+
+        <h2>Select Subject</h2>
+
+        <select id="subjectSelect">
+            <option>Loading...</option>
+        </select>
+
+    </section>
+
+    <!-- OVERVIEW -->
+
+    <section class="card">
+
+        <h2>Subject Overview</h2>
+
+        <div id="overviewContent">
+
+        </div>
+
+    </section>
+
+    <!-- FORM -->
+
+    <section class="card">
+
+        <h2 id="formTitle">
+            Add Topic
+        </h2>
+
+        <input type="hidden" id="editingTopicId">
+
+        <div class="form-grid">
+
+            <input
+                type="text"
+                id="topicName"
+                placeholder="Topic Name">
+
+            <select id="topicType">
+                <option>Foundation</option>
+                <option>Scoring</option>
+                <option>Conceptual</option>
+                <option>Numerical</option>
+                <option>Mixed</option>
+            </select>
+
+            <input
+                type="number"
+                id="topicWeightage"
+                min="1"
+                max="15"
+                placeholder="Weightage">
+
+            <select id="depthLevel">
+                <option>Foundation</option>
+                <option>Standard</option>
+                <option>Important</option>
+                <option>Critical</option>
+                <option>Rank Maker</option>
+            </select>
+
+            <input
+                type="number"
+                id="totalLectures"
+                placeholder="Total Lectures">
+
+            <input
+                type="number"
+                id="totalHours"
+                placeholder="Total Hours">
+
+            <input
+                type="number"
+                id="totalProblems"
+                placeholder="Class Problems">
+
+            <input
+                type="number"
+                id="totalDPP"
+                placeholder="DPP Questions">
+
+            <select id="topicStatus">
+                <option>Planned</option>
+                <option>Active</option>
+                <option>Completed</option>
+            </select>
+
+        </div>
+
+        <div class="button-row">
+
+            <button id="saveBtn">
+                Save Topic
+            </button>
+
+            <button id="resetBtn">
+                Reset
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- SEARCH -->
+
+    <section class="card">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search Topic">
+
+    </section>
+
+    <!-- TOPICS -->
+
+    <section class="card">
+
+        <h2>Topics</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Topic</th>
+                    <th>Type</th>
+                    <th>Weightage</th>
+                    <th>Depth</th>
+                    <th>Status</th>
+                    <th>Hours</th>
+                    <th>Edit</th>
+                    <th>Archive</th>
+                </tr>
+
+            </thead>
+
+            <tbody id="topicTableBody">
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</div>
+
+<div id="toast"></div>
+
+<script src="master-data.js"></script>
+```
+
+</body>
+
+</html>

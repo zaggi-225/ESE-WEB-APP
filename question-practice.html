@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Practice - ESE AIR 30 Tracker</title>
+
+    <link rel="stylesheet" href="question-practice.css">
+</head>
+
+<body>
+
+    <header class="top-bar">
+
+        <h1>Question Practice Tracker</h1>
+
+        <button id="themeToggle">
+            🌙
+        </button>
+
+    </header>
+
+    <div class="container">
+
+        <!-- DATE -->
+
+        <section class="card">
+
+            <label>
+                <strong>Practice Date</strong>
+            </label>
+
+            <input
+                type="date"
+                id="practiceDate">
+
+        </section>
+
+        <!-- PRACTICE ENTRY -->
+
+        <section class="card">
+
+            <h2>Question Practice Entries</h2>
+
+            <div class="entry-header">
+
+                <div>Subject</div>
+                <div>Topic</div>
+                <div>Source Type</div>
+                <div>Resource</div>
+                <div>Year</div>
+                <div>Solved</div>
+                <div>Correct</div>
+                <div>Accuracy %</div>
+                <div>Status</div>
+                <div>Remarks</div>
+                <div>Delete</div>
+
+            </div>
+
+            <div id="practiceRows"></div>
+
+            <button id="addPracticeRowBtn">
+                + Add Practice Row
+            </button>
+
+        </section>
+
+        <!-- SAVE -->
+
+        <section class="card">
+
+            <button id="savePracticeBtn">
+                Save Practice Entries
+            </button>
+
+        </section>
+
+        <!-- SUMMARY -->
+
+        <section class="card">
+
+            <h2>Today's Practice Summary</h2>
+
+            <div class="summary-grid">
+
+                <div class="summary-item">
+                    Questions Solved
+                    <div id="totalSolved">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Correct Questions
+                    <div id="totalCorrect">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Accuracy %
+                    <div id="overallAccuracy">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Topics Practiced
+                    <div id="totalTopics">0</div>
+                </div>
+
+                <div class="summary-item">
+                    Subjects Practiced
+                    <div id="totalSubjects">0</div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TODAY PRACTICE -->
+
+        <section class="card">
+
+            <h2>Today's Practice Entries</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Source</th>
+                            <th>Solved</th>
+                            <th>Correct</th>
+                            <th>Accuracy</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="todayPracticeBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <!-- RECENT PRACTICE -->
+
+        <section class="card">
+
+            <h2>Last 20 Practice Entries</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Topic</th>
+                            <th>Source</th>
+                            <th>Solved</th>
+                            <th>Correct</th>
+                            <th>Accuracy</th>
+                            <th>Status</th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody id="recentPracticeBody"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div id="toast"></div>
+
+    <script src="question-practice.js"></script>
+
+</body>
+
+</html>
